@@ -116,6 +116,7 @@ function render({ manifest, cached }) {
     const size = card.querySelector('[data-size]');
     size.textContent = (asset.size / 1000000).toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + ' مگابایت';
     size.title = exact;
+    put('[data-bytes]', 'اندازهٔ دقیق فایل ' + exact, card);
     put('[data-architecture]', asset.architectures.join(' / '), card);
     put('[data-format]', asset.name.split('.').pop().toUpperCase(), card);
     put('[data-sha256]', asset.sha256, card);
@@ -132,6 +133,13 @@ function render({ manifest, cached }) {
       code.textContent = binary;
       install.replaceChildren('فایل ZIP را از حالت فشرده خارج کنید. ', code, windows
         ? ' را اجرا کنید.' : ' را از ویژگی‌های فایل قابل اجرا کنید و آن را باز کنید.');
+      if (!windows) {
+        const command = document.createElement('code');
+        command.dir = 'ltr';
+        command.className = 'launch-command';
+        command.textContent = 'chmod +x ./' + binary + '\n./' + binary;
+        install.append(' در ترمینالِ همان پوشه نیز می‌توانید این دو خط را اجرا کنید.', command);
+      }
     }
   }
   const link = document.querySelector('[data-manifest]');

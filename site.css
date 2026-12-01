@@ -227,3 +227,5 @@ dialog::backdrop { background: #142a21d6 }
 }
 .platform-download[aria-disabled=true] .available-label,
 .platform-download:not([aria-disabled=true]) .waiting-label { display: none }
+
+.launch-command { display: block; margin-block-start: .5rem; white-space: pre-wrap; text-align: left; overflow-wrap: anywhere }
