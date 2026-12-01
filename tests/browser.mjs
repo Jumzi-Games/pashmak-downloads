@@ -68,6 +68,21 @@ async function checkPage(viewport, url, scenario) {
     assert.match(await page.locator('[data-install]').last().textContent(), /pashmak-v8\.7\.6\.x86_64/);
     if (scenario === 'cached') assert.match(await page.locator('[data-release-status]').textContent(), /ذخیره‌شده/);
   }
+  if (!scenario && process.env.PASHMAK_EXPECT_TAG) {
+    const apiResponse = await context.request.get(publicApi);
+    assert.equal(apiResponse.status(), 200);
+    const release = await apiResponse.json();
+    assert.equal(release.tag_name, process.env.PASHMAK_EXPECT_TAG);
+    assert.equal(await page.locator('[data-version]').first().textContent(), release.tag_name);
+    const cards = await page.locator('[data-platform]').all();
+    for (const card of cards) {
+      const url = await card.locator('[data-download]').getAttribute('href');
+      const remote = release.assets.find(asset => asset.browser_download_url === url);
+      assert.ok(remote, 'tag-specific download');
+      assert.equal(await card.locator('[data-sha256]').textContent(), remote.digest.slice(7));
+      assert.equal(await card.locator('[data-size]').getAttribute('title'), remote.size.toLocaleString('fa-IR') + ' بایت');
+    }
+  }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const imagesOk = await page.evaluate(async () => {
     const images = [...document.images].filter(el => el.hasAttribute('src'));
