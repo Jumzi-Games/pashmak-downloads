@@ -3,15 +3,16 @@ import AxeBuilder from '@axe-core/playwright';
 import { createServer } from 'node:http';
 import { mkdir, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { checkTeamContent, checkTeamLayout, checkTeamNavigation } from './team.mjs';
 
 const prefix = '/pashmak-downloads/';
 const root = new URL('../', import.meta.url);
 const types = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json',
-  webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png', woff2: 'font/woff2' };
+  webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   const name = path.slice(prefix.length) || 'index.html';
-  if (!path.startsWith(prefix) || !/^(?:index\.html|site\.(?:css|js)|release\.(?:js|json)|assets\/(?:fonts\/)?[\w.-]+)$/.test(name)) {
+  if (!path.startsWith(prefix) || !/^(?:index\.html|site\.(?:css|js)|release\.(?:js|json)|assets\/(?:(?:fonts|team)\/)?[\w.-]+)$/.test(name)) {
     res.writeHead(404).end();
     return;
   }
@@ -42,7 +43,8 @@ async function checkPage(viewport, url, scenario) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => {
-    if (m.type() === 'error' && !m.text().includes('Failed to load resource')) errors.push(m.text());
+    const mocked403 = ['cached', 'empty'].includes(scenario) && m.location().url === publicApi && m.text().includes('403');
+    if (m.type() === 'error' && !mocked403) errors.push(m.text());
   });
   if (scenario) {
     await page.route('**/release.json', route => route.fulfill({ json: scenario === 'empty' ? null : sample }));
@@ -63,7 +65,9 @@ async function checkPage(viewport, url, scenario) {
     assert.equal(await page.locator('[data-download][href]').count(), 0);
   } else if (scenario) {
     assert.equal(await page.locator('[data-version]').first().textContent(), sample.version);
-    assert.equal(await links.first().getAttribute('href'), sample.assets.android.url);
+    for (const [platform, file] of Object.entries(sample.assets)) {
+      assert.equal(await page.locator(`[data-platform="${platform}"] [data-download]`).getAttribute('href'), file.url);
+    }
     assert.match(await page.locator('[data-size]').first().textContent(), /۱٫۳/);
     assert.match(await page.locator('[data-install]').last().textContent(), /pashmak-v8\.7\.6\.x86_64/);
     if (scenario === 'cached') assert.match(await page.locator('[data-release-status]').textContent(), /ذخیره‌شده/);
@@ -74,6 +78,7 @@ async function checkPage(viewport, url, scenario) {
     const release = await apiResponse.json();
     assert.equal(release.tag_name, process.env.PASHMAK_EXPECT_TAG);
     assert.equal(await page.locator('[data-version]').first().textContent(), release.tag_name);
+    assert.match(await page.locator('[data-release-status]').innerText(), /آمادهٔ دانلود/);
     const cards = await page.locator('[data-platform]').all();
     for (const card of cards) {
       const url = await card.locator('[data-download]').getAttribute('href');
@@ -81,15 +86,23 @@ async function checkPage(viewport, url, scenario) {
       assert.ok(remote, 'tag-specific download');
       assert.equal(await card.locator('[data-sha256]').textContent(), remote.digest.slice(7));
       assert.equal(await card.locator('[data-size]').getAttribute('title'), remote.size.toLocaleString('fa-IR') + ' بایت');
+      if (viewport.width === 1440) {
+        const file = await context.request.get(url, { headers: { Range: 'bytes=0-3' } });
+        assert.equal(file.status(), 206, remote.name + ' anonymous download');
+        assert.equal(file.headers()['content-range'], 'bytes 0-3/' + remote.size);
+        assert.deepEqual(await file.body(), Buffer.from([0x50, 0x4b, 0x03, 0x04]), remote.name);
+      }
     }
   }
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await checkTeamContent(page);
   const imagesOk = await page.evaluate(async () => {
     const images = [...document.images].filter(el => el.hasAttribute('src'));
     await Promise.all(images.map(el => { el.loading = 'eager'; return el.decode(); }));
     return images.every(el => el.naturalWidth > 0) && document.fonts.check('16px Vazirmatn');
   });
   assert.ok(imagesOk, 'images and font decode');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await checkTeamLayout(page);
   await page.keyboard.press('Tab');
   assert.match(await page.evaluate(() => document.activeElement.textContent), /محتوا/);
   if (viewport.width < 600) {
@@ -99,6 +112,7 @@ async function checkPage(viewport, url, scenario) {
     await page.keyboard.press('Escape');
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
   }
+  await checkTeamNavigation(page);
   const gallery = page.locator('[data-shot]').first();
   await gallery.focus();
   await page.keyboard.press('Enter');
@@ -113,25 +127,34 @@ async function checkPage(viewport, url, scenario) {
   const scan = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   assert.deepEqual(scan.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })), []);
   assert.deepEqual(errors, []);
-  if (!scenario && process.env.CAPTURE_DIR) {
+  if (process.env.CAPTURE_DIR && [1440, 390].includes(viewport.width)) {
     await mkdir(process.env.CAPTURE_DIR, { recursive: true });
-    await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
     const suffix = viewport.width < 600 ? 'mobile' : 'desktop';
-    await page.screenshot({ path: process.env.CAPTURE_DIR + '/' + suffix + '.png', fullPage: true });
-    await page.screenshot({ path: process.env.CAPTURE_DIR + '/' + suffix + '-home.png' });
+    await page.locator('#team').screenshot({ path: process.env.CAPTURE_DIR + '/team-' + suffix + '.png' });
+    if (!scenario) {
+      await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
+      await page.screenshot({ path: process.env.CAPTURE_DIR + '/' + suffix + '.png', fullPage: true });
+      await page.screenshot({ path: process.env.CAPTURE_DIR + '/' + suffix + '-home.png' });
+    }
   }
   console.log(viewport.width, url, scenario || await page.locator('[data-release-status]').textContent());
   await context.close();
 }
 try {
-  const desktop = { width: 1440, height: 980 }, mobile = { width: 390, height: 844 };
-  if (process.env.PASHMAK_SITE_URL) {
-    for (const viewport of [desktop, mobile]) await checkPage(viewport, process.env.PASHMAK_SITE_URL);
-  } else {
-    await checkPage(desktop, local, 'live');
-    await checkPage(mobile, local, 'cached');
-    await checkPage({ width: 320, height: 667 }, local, 'empty');
+  const liveSite = process.env.PASHMAK_SITE_URL;
+  const viewports = [
+    [1440, 980, 'live'], [1024, 768, 'live'], [768, 1024, 'live'],
+    [390, 844, 'cached'], [375, 812, 'live'], [320, 667, 'empty'],
+  ];
+  for (const [width, height, scenario] of viewports) {
+    await checkPage({ width, height }, liveSite || local, liveSite ? undefined : scenario);
   }
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto(new URL('#team', liveSite || local).href);
+  await checkTeamContent(page);
+  await context.close();
+  console.log('Team content and contact links are available with JavaScript disabled.');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));

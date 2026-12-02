@@ -305,6 +305,18 @@
         <path d="M7 3v4m10-4v4M3 11h18" />
       </symbol>
       <symbol
+        id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+      >
+        <rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" />
+      </symbol>
+      <symbol
+        id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+      >
+        <path d="m7 3 3 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 3c0 3-2 5-5 4C9 19 5 15 3 8 2 5 4 3 7 3Z" />
+      </symbol>
+      <symbol
         id="i-pin"
         viewBox="0 0 24 24"
         fill="none"
@@ -326,7 +338,7 @@
         >
         <nav id="menu" aria-label="منوی اصلی"
           ><a href="#downloads">دانلود بازی</a><a href="#about">دنیای پشمک</a
-          ><a href="#gallery">تصاویر بازی</a><a href="#faq">پرسش‌ها</a></nav
+          ><a href="#gallery">تصاویر بازی</a><a href="#faq">پرسش‌ها</a><a href="#team">تیم جومزی</a></nav
         >
         <a href="#downloads" class="button nav-download"
           ><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> دریافت بازی</a
@@ -725,7 +737,97 @@
             ></div
           ></div
         ></section
-      > </main
+      >
+      <section id="team" class="section team" aria-labelledby="team-title">
+        <div class="wrap">
+          <div class="section-head team-heading">
+            <div class="team-mark">
+              <img src="./assets/jumzi.webp" width="248" height="256" alt="نشان جومزی" loading="lazy" decoding="async" />
+            </div>
+            <h2 id="team-title">گروه پژوهشی تولید بازی‌های رایانه‌ای جومزی</h2>
+            <p>دانشگاه آزاد اسلامی واحد همدان</p>
+          </div>
+          <ul class="team-grid" role="list">
+            <li class="card team-card team-card--director">
+              <img class="team-avatar" src="./assets/team/shirmohammadi.svg" width="160" height="160" alt="" loading="lazy" decoding="async" />
+              <div class="team-person">
+                <h3>دکتر <span>محمد مهدی</span> شیرمحمدی</h3>
+                <p>طراح و مدیر بازی</p>
+              </div>
+              <div class="team-contact">
+                <a href="mailto:Mmshirmohammadi@iau.ac.ir">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                  <span class="visually-hidden">ایمیل </span><bdi dir="ltr">Mmshirmohammadi@iau.ac.ir</bdi>
+                </a>
+                <a href="tel:+989183111302">
+                  <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+                  <span class="visually-hidden">تلفن همراه </span><bdi dir="ltr">۰۹۱۸۳۱۱۱۳۰۲</bdi>
+                </a>
+              </div>
+            </li>
+            <li class="card team-card">
+              <img class="team-avatar" src="./assets/team/rabiei.svg" width="160" height="160" alt="" loading="lazy" decoding="async" />
+              <div class="team-person">
+                <h3>مهندس <span>امیر پارسا</span> ربیعی</h3>
+                <p>برنامه‌نویس ارشد و گیم‌پلی</p>
+              </div>
+              <div class="team-contact">
+                <a href="mailto:amirparsarabii@gmail.com">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                  <span class="visually-hidden">ایمیل </span><bdi dir="ltr">amirparsarabii@gmail.com</bdi>
+                </a>
+                <a href="tel:+989018481677">
+                  <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+                  <span class="visually-hidden">تلفن همراه </span><bdi dir="ltr">۰۹۰۱۸۴۸۱۶۷۷</bdi>
+                </a>
+              </div>
+            </li>
+            <li class="card team-card">
+              <img class="team-avatar" src="./assets/team/zangeneh.svg" width="160" height="160" alt="" loading="lazy" decoding="async" />
+              <div class="team-person">
+                <h3>مهندس <span>امیر حسین</span> زنگنه</h3>
+                <p>برنامه‌نویس و طراح بازی، محتوا و رابط</p>
+              </div>
+            </li>
+            <li class="card team-card">
+              <img class="team-avatar" src="./assets/team/hamzeh.svg" width="160" height="160" alt="" loading="lazy" decoding="async" />
+              <div class="team-person">
+                <h3>مهندس علی حمزه</h3>
+                <p>مدیر تست</p>
+              </div>
+            </li>
+            <li class="card team-card">
+              <img class="team-avatar" src="./assets/team/etemadpour.svg" width="160" height="160" alt="" loading="lazy" decoding="async" />
+              <div class="team-person">
+                <h3>مهندس <span>محمد رضا</span> <span>اعتماد پور</span></h3>
+                <p>مدیر انتشار</p>
+              </div>
+            </li>
+            <li class="card team-card">
+              <img class="team-avatar" src="./assets/team/afrough.svg" width="160" height="160" alt="" loading="lazy" decoding="async" />
+              <div class="team-person">
+                <h3>کیارش افروغ</h3>
+                <p>دیجیتال مارکتینگ</p>
+              </div>
+            </li>
+            <li class="card team-card">
+              <img class="team-avatar" src="./assets/team/pourshabani.svg" width="160" height="160" alt="" loading="lazy" decoding="async" />
+              <div class="team-person">
+                <h3>سینا پورشعبانی</h3>
+                <p>مسئول امنیت اپلیکیشن</p>
+              </div>
+            </li>
+            <li class="card team-card">
+              <img class="team-avatar" src="./assets/team/meyarian.svg" width="160" height="160" alt="" loading="lazy" decoding="async" />
+              <div class="team-person">
+                <h3>مهندس صبا معیاریان</h3>
+                <p>تجربه کاربری (UX)</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main
     ><footer
       ><div class="wrap footer-inner"
         ><div class="footer-brand"
@@ -736,7 +838,7 @@
             alt="نشان جومزی"
             loading="lazy"
           /><div
-            ><strong>تیم بازی‌سازی پژوهشی جومزی</strong><p>دانشگاه آزاد اسلامی واحد همدان</p></div
+            ><strong>گروه پژوهشی تولید بازی‌های رایانه‌ای جومزی</strong><p>دانشگاه آزاد اسلامی واحد همدان</p></div
           ></div
         ><div
           ><p>سازندگان بازی · امیرپارسا ربیعی و امیرحسین زنگنه</p
