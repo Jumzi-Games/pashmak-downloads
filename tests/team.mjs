@@ -66,6 +66,13 @@ export async function checkTeamContent(page) {
     'https://github.com/Jumzi-Games/pashmak-downloads/releases');
 }
 
+export function isTeamAtAnchor() {
+  const team = document.getElementById('team');
+  const top = team.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(team).scrollMarginTop);
+  const end = document.documentElement.scrollHeight - innerHeight;
+  return Math.abs(scrollY - Math.min(top, end)) <= 2;
+}
+
 export async function checkTeamNavigation(page) {
   const toggle = page.locator('.menu-toggle');
   const mobile = await toggle.isVisible();
@@ -81,11 +88,7 @@ export async function checkTeamNavigation(page) {
     assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.locator('#menu').isVisible(), false);
   }
-  assert.ok(await page.locator('#team').evaluate(el => {
-    const top = el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop);
-    const end = document.documentElement.scrollHeight - innerHeight;
-    return Math.abs(scrollY - Math.min(top, end)) <= 2;
-  }), 'team anchor scroll position');
+  assert.ok(await page.evaluate(isTeamAtAnchor), 'team anchor scroll position');
   for (const [href] of Object.values(contacts).flat()) {
     await page.keyboard.press('Tab');
     const focused = page.locator('a:focus-visible');

@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { createServer } from 'node:http';
 import { mkdir, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { checkTeamContent, checkTeamLayout, checkTeamNavigation } from './team.mjs';
+import { checkTeamContent, checkTeamLayout, checkTeamNavigation, isTeamAtAnchor } from './team.mjs';
 
 const prefix = '/pashmak-downloads/';
 const root = new URL('../', import.meta.url);
@@ -149,9 +149,25 @@ try {
   for (const [width, height, scenario] of viewports) {
     await checkPage({ width, height }, liveSite || local, liveSite ? undefined : scenario);
   }
+  const teamUrl = new URL('#team', liveSite || local).href;
+  const entry = await browser.newPage({ viewport: { width: 1440, height: 980 }, reducedMotion: 'no-preference' });
+  if (!liveSite) {
+    await entry.route('**/release.json', route => route.fulfill({ json: sample }));
+    await entry.route(publicApi, async route => {
+      // Let the fragment scroll begin before the release details expand above it.
+      await entry.waitForFunction(() => scrollY > 100);
+      await route.fulfill({ json: published });
+    });
+  }
+  await entry.goto(teamUrl);
+  await entry.waitForFunction(() => document.querySelectorAll('[data-download][href]').length === 3);
+  await entry.evaluate(() => document.fonts.ready);
+  await entry.waitForFunction(isTeamAtAnchor, undefined, { timeout: 5000 });
+  await entry.close();
+  console.log('Direct #team entry stays aligned after release details load.');
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto(new URL('#team', liveSite || local).href);
+  await page.goto(teamUrl);
   await checkTeamContent(page);
   await context.close();
   console.log('Team content and contact links are available with JavaScript disabled.');

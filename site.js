@@ -43,3 +43,8 @@ lightbox.addEventListener('click', (event) => {
     lightbox.close();
   }
 });
+
+// A direct visit starts at the team before the release details above it expand.
+if (location.hash === '#team' && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  document.getElementById('team')?.scrollIntoView({ behavior: 'instant' });
+}
