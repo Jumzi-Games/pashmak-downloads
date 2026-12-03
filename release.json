@@ -7,33 +7,33 @@
         "x86_64"
       ],
       "name": "pashmak-android.apk",
-      "sha256": "653e63d0f29f3b5d2f7fddb93091aad21988756ae3892412df40f437042e255d",
+      "sha256": "db3d524f0336d90058e3c4f32d7a20047217973bfd983c61c4ce903c0c7b0c7d",
       "size": 90076715,
-      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.6.0/pashmak-android.apk"
+      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.7.0/pashmak-android.apk"
     },
     "linux": {
       "architectures": [
         "x86_64"
       ],
       "name": "pashmak-linux-x86_64.zip",
-      "sha256": "1ec12b0a1868dcdfdcaec7940976152b92b379e32cf83ce5be92cc2a90838f56",
-      "size": 38519954,
-      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.6.0/pashmak-linux-x86_64.zip"
+      "sha256": "5df08c9e432faa0095f2a62b7fe8c3beeb40a6d7fc79b0dfa2694d5942e0b58f",
+      "size": 39174916,
+      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.7.0/pashmak-linux-x86_64.zip"
     },
     "windows": {
       "architectures": [
         "x86_64"
       ],
       "name": "pashmak-windows-x86_64.zip",
-      "sha256": "3ec2b52dfb98cfe6f7f6a632093aa25a98f8297ec9bd8481b059cb9d100218b9",
-      "size": 48173201,
-      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.6.0/pashmak-windows-x86_64.zip"
+      "sha256": "7dfa9495eb871f5d6e4139a2b1215c08d0ce987322dfa5109d97ab6214810a92",
+      "size": 49090319,
+      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.7.0/pashmak-windows-x86_64.zip"
     }
   },
   "channel": "stable",
-  "distribution_revision": 1,
-  "notes": "در شهربازی ابتدا ریاضی یا فارسی را انتخاب کنید. راهنمای هر فعالیت در همان بازی در دسترس است. بستهٔ اندروید با شناسه و امضای انتشار اصلی برای ارتقای نسخهٔ قبلی آماده شده است.",
-  "published_at": "2026-12-03T08:25:25Z",
+  "distribution_revision": 0,
+  "notes": "در صفحهٔ دربارهٔ بازی با تیم اصلی طراحی و توسعه و همکاران پروژه آشنا شوید.",
+  "published_at": "2026-12-03T09:28:35Z",
   "schema": 1,
-  "version": "v1.6.0"
+  "version": "v1.7.0"
 }
