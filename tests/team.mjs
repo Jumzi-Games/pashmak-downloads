@@ -35,11 +35,24 @@ export async function checkTeamContent(page) {
   assert.ok(await logo.evaluate(img => img.getBoundingClientRect().bottom <=
     document.getElementById('team-title').getBoundingClientRect().top));
 
+  const primary = team.getByRole('list', { name: 'تیم اصلی طراحی و توسعه' });
+  const supporting = team.getByRole('list', { name: 'همکاران پروژه' });
+  assert.equal(await primary.getByRole('listitem').count(), 3);
+  assert.equal(await supporting.getByRole('listitem').count(), 5);
+  assert.ok(await primary.locator('h4').evaluateAll(names =>
+    names.every(n => Number(getComputedStyle(n).fontWeight) >= 700)));
+  const boxes = await primary.getByRole('listitem').evaluateAll(items =>
+    items.map(i => i.getBoundingClientRect().toJSON()));
+  assert.ok((await supporting.boundingBox()).y >= Math.max(...boxes.map(b => b.bottom)));
+  if (page.viewportSize().width > 920) {
+    assert.ok(boxes[0].x > boxes[1].x && boxes[1].x > boxes[2].x);
+    assert.ok(boxes.every(b => b.y === boxes[0].y && b.height === boxes[0].height));
+  }
   const cards = team.getByRole('listitem');
   assert.equal(await cards.count(), members.length);
   for (const [index, [slug, name, role]] of members.entries()) {
     const card = cards.nth(index);
-    assert.equal(await card.getByRole('heading', { level: 3 }).innerText(), name);
+    assert.equal(await card.getByRole('heading', { level: 4 }).innerText(), name);
     assert.equal(await card.locator('.team-person p').innerText(), role);
     const avatar = card.locator('img');
     const source = await avatar.getAttribute('src');
@@ -98,7 +111,7 @@ export async function checkTeamNavigation(page) {
 }
 
 export async function checkTeamLayout(page) {
-  const clipped = await page.locator('#team h2, #team h3, #team p, .team-contact bdi').evaluateAll(elements =>
+  const clipped = await page.locator('#team h2, #team h4, #team p, .team-contact bdi').evaluateAll(elements =>
     elements.filter(el => {
       const range = document.createRange();
       range.selectNodeContents(el);

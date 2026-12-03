@@ -151,6 +151,8 @@ details[open] > summary .icon { transform: rotate(180deg) }
 .team-mark::before, .team-mark::after { content: ''; width: 58px; border-block-start: 1px solid #bfceb6 }
 .team-heading h2 { font-size: clamp(1.7rem, 3.1vw, 2.45rem); text-wrap: balance }
 .team-heading p { margin-block-start: 5px; font-weight: 580 }
+.team-group-title { margin: 24px auto 14px; text-align: center; color: var(--deep); font-size: 1.32rem }
+.team-grid + .team-group-title { margin-block-start: 40px }
 .team-grid {
   --gap: 16px;
   display: flex;
@@ -171,8 +173,8 @@ details[open] > summary .icon { transform: rotate(180deg) }
   column-gap: clamp(12px, 1.4vw, 20px);
   padding: 20px;
 }
-.team-card:has(.team-contact) { --columns: 2; grid-template-rows: 1fr auto; padding-block-end: 6px }
-.team-card--director { --portrait: 100px; border-color: #9fb69a; background: #f9fbf1 }
+.team-card:has(.team-contact) { grid-template-rows: 1fr auto; padding-block-end: 6px }
+.team-primary .team-card { --portrait: clamp(72px, 7vw, 100px); grid-template-rows: 1fr auto; border-color: #9fb69a; background: #f9fbf1 }
 .team-avatar {
   width: 100%;
   height: auto;
@@ -180,10 +182,10 @@ details[open] > summary .icon { transform: rotate(180deg) }
   object-fit: cover;
   border-radius: 48% 48% 16% 16% / 44% 44% 14% 14%;
 }
-.team-person h3 { font-size: clamp(1.04rem, 1.35vw, 1.22rem); line-height: 1.7; color: var(--deep); text-wrap: balance }
-.team-person h3 span { white-space: nowrap }
+.team-person h4 { font-size: clamp(1.04rem, 1.35vw, 1.22rem); line-height: 1.7; color: var(--deep); text-wrap: balance }
+.team-person h4 span { white-space: nowrap }
 .team-person p { margin-block-start: 3px; color: var(--muted); font-size: .92rem; line-height: 1.75; text-wrap: balance }
-.team-card--director h3 { font-size: clamp(1.18rem, 1.7vw, 1.5rem) }
+.team-primary h4 { font-weight: 800; font-size: clamp(1.18rem, 1.7vw, 1.5rem) }
 .team-contact {
   grid-column: 1 / -1;
   display: flex;
@@ -285,7 +287,7 @@ dialog::backdrop { background: #142a21d6 }
 @media (max-width: 640px) {
   .team-grid { --gap: 12px; max-width: 32rem; margin-inline: auto }
   .team-card { flex-basis: 100%; --portrait: 76px; column-gap: 14px }
-  .team-card--director { --portrait: 86px }
+  .team-primary .team-card { --portrait: 86px }
   .team-mark img { width: 64px }
   .team-mark::before, .team-mark::after { width: 38px }
 }
