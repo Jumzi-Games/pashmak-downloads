@@ -7,33 +7,33 @@
         "x86_64"
       ],
       "name": "pashmak-android.apk",
-      "sha256": "3ebc6b974b0ed3bdb8d3b0764ab305ff30604f1e50a2afe27660e1f8b4ccf587",
+      "sha256": "5f69b24c6dc4f8679d4fc7ed50c96ec6523d478202adf47c40a339299060b1a3",
       "size": 90076715,
-      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.7.1/pashmak-android.apk"
+      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.7.2/pashmak-android.apk"
     },
     "linux": {
       "architectures": [
         "x86_64"
       ],
       "name": "pashmak-linux-x86_64.zip",
-      "sha256": "4987459757e2d03c8b6eff50d2c4e3c139d3d200c7c23bd877c687b172df6605",
-      "size": 39175125,
-      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.7.1/pashmak-linux-x86_64.zip"
+      "sha256": "02544e34222efafefa856eb6d4249160696f55731673394cd0f4a1aa53461a5b",
+      "size": 39175219,
+      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.7.2/pashmak-linux-x86_64.zip"
     },
     "windows": {
       "architectures": [
         "x86_64"
       ],
       "name": "pashmak-windows-x86_64.zip",
-      "sha256": "d9580c8cf7124ce98a1ccfeb97ccf43aab920db7f3f0fd13944b6bbfab31f408",
-      "size": 49090573,
-      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.7.1/pashmak-windows-x86_64.zip"
+      "sha256": "a430740951aa241e45d3098b09bba94ebf17f6a7b32d8ebf87697e458f97d7a6",
+      "size": 49090658,
+      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.7.2/pashmak-windows-x86_64.zip"
     }
   },
   "channel": "stable",
   "distribution_revision": 0,
   "notes": "نسخهٔ جدید ماجراجویی پشمک برای اندروید، ویندوز و لینوکس آمادهٔ دریافت است.",
-  "published_at": "2026-12-03T10:04:10Z",
+  "published_at": "2026-12-03T10:37:36Z",
   "schema": 1,
-  "version": "v1.7.1"
+  "version": "v1.7.2"
 }
