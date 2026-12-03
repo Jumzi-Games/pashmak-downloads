@@ -21,6 +21,10 @@ const contacts = {
     ['mailto:amirparsarabii@gmail.com', 'amirparsarabii@gmail.com'],
     ['tel:+989018481677', '۰۹۰۱۸۴۸۱۶۷۷'],
   ],
+  zangeneh: [
+    ['mailto:amirhossein.zangenehh@gmail.com', 'amirhossein.zangenehh@gmail.com'],
+    ['tel:+989182226494', '۰۹۱۸۲۲۲۶۴۹۴'],
+  ],
 };
 
 export async function checkTeamContent(page) {
