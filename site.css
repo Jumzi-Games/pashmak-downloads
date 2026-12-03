@@ -21,7 +21,7 @@
   scroll-behavior: smooth;
 }
 * { box-sizing: border-box }
-body, figure, h1, h2, h3, p, dl, dd { margin: 0 }
+body, figure, h1, h2, h3, h4, p, dl, dd { margin: 0 }
 body { font-size: 1rem; line-height: 1.8 }
 a { color: inherit; text-decoration: none }
 button, summary { font: inherit; color: inherit; cursor: pointer }
@@ -225,6 +225,12 @@ dialog::backdrop { background: #142a21d6 }
 .close-gallery .icon, .menu-toggle .icon { width: 22px; height: 22px }
 #shot-view { width: 100%; max-height: calc(90dvh - 60px); object-fit: contain; border-radius: 8px }
 @media (min-width: 1500px) { .hero-inner { padding-block: 68px 82px } }
+@media (min-width: 921px) {
+  .team-primary .team-card { display: flex; flex-direction: column; gap: 12px; text-align: center }
+  .team-primary .team-avatar { width: var(--portrait) }
+  .team-primary .team-contact { width: 100%; justify-content: center; margin-block-start: auto }
+  .team-primary .team-contact a { justify-content: center }
+}
 @media (max-width: 920px) {
   .wrap { width: calc(100% - 48px) }
   .hero-inner { gap: 40px }
