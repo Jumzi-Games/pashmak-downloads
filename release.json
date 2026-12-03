@@ -7,33 +7,33 @@
         "x86_64"
       ],
       "name": "pashmak-android.apk",
-      "sha256": "3afbd9fed4f60ae3dcdf89e9862932ea3b5f61d664d0add95558f39cb1818d1f",
-      "size": 92530219,
-      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.5.0/pashmak-android.apk"
+      "sha256": "653e63d0f29f3b5d2f7fddb93091aad21988756ae3892412df40f437042e255d",
+      "size": 90076715,
+      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.6.0/pashmak-android.apk"
     },
     "linux": {
       "architectures": [
         "x86_64"
       ],
       "name": "pashmak-linux-x86_64.zip",
-      "sha256": "0ccb3e3bf5eb1c27732a41034d303095dccfe4cfc252c702a2017ff9fe56f9f6",
-      "size": 39170835,
-      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.5.0/pashmak-linux-x86_64.zip"
+      "sha256": "1ec12b0a1868dcdfdcaec7940976152b92b379e32cf83ce5be92cc2a90838f56",
+      "size": 38519954,
+      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.6.0/pashmak-linux-x86_64.zip"
     },
     "windows": {
       "architectures": [
         "x86_64"
       ],
       "name": "pashmak-windows-x86_64.zip",
-      "sha256": "29bb4d665d217ea40a21278417a2b70a3bb85fcd0bdd7c9d25f87a4e0a37621f",
-      "size": 49086497,
-      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.5.0/pashmak-windows-x86_64.zip"
+      "sha256": "3ec2b52dfb98cfe6f7f6a632093aa25a98f8297ec9bd8481b059cb9d100218b9",
+      "size": 48173201,
+      "url": "https://github.com/Jumzi-Games/pashmak-downloads/releases/download/v1.6.0/pashmak-windows-x86_64.zip"
     }
   },
   "channel": "stable",
   "distribution_revision": 1,
-  "notes": "در این نسخه ورود به شهربازی، نمایش نوشته‌های فارسی و پخش صدای پشمک بهبود یافته است. نسخهٔ اندروید به اندروید ۷ یا بالاتر نیاز دارد و برای ارزیابی عملکرد روی گوشی نیز عرضه شده است. بازبینی توزیعی 1 شامل یادداشت‌های همراه بازی برای انتشار عمومی است.",
-  "published_at": "2026-11-29T05:39:56Z",
+  "notes": "در شهربازی ابتدا ریاضی یا فارسی را انتخاب کنید. راهنمای هر فعالیت در همان بازی در دسترس است. بستهٔ اندروید با شناسه و امضای انتشار اصلی برای ارتقای نسخهٔ قبلی آماده شده است.",
+  "published_at": "2026-12-03T08:25:25Z",
   "schema": 1,
-  "version": "v1.5.0"
+  "version": "v1.6.0"
 }
